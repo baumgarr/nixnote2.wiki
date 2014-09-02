@@ -24,6 +24,7 @@ mkdir -P ~/bin
 cd ~/bin
 
 git clone https://github.com/baumgarr/Nixnote2 Nixnote2
+cd NixNote2
 
 # display the short hash for the lastest commit
 git log --pretty=format:%h -1
