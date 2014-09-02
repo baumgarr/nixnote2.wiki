@@ -19,27 +19,36 @@ sudo apt-get install -y libpoppler-qt4-dev libopencv-dev libhunspell-dev libboos
 
 ==Obtain latest Source==
 ```
-# create the working folder
+# create and enter the working folder
+mkdir -P ~/bin
 cd ~/bin
 
 git clone https://github.com/baumgarr/Nixnote2 Nixnote2
 
+# display the short hash for the lastest commit
+git log --pretty=format:%h -1
 ```
 
 ==Modify source==
 This will allow you to run a test copy of NixNote2 separately from the main copy from the repos, with different settings and databases. In each file search and replace the first string with the second
 
 * settings/startupconfig.cpp
-** "/.nixnote/"
-** "/.nixnote-test/"
+ "/.nixnote/"
+ "/.nixnote-test/"
 
 * nixnote.cpp
-** "NixNote - "
-** "NixNote TEST - "
+ "NixNote - "
+ "NixNote TEST - "
 
 * NixNote2.pro
-** TARGET = nixnote2
-** TARGET = nixnote2-test
+ TARGET = nixnote2
+ TARGET = nixnote2-test
+
+* main.cpp
+ QLOG_INFO() << "Built with Qt" << QT_VERSION_STR << "running on" << qVersion();
+ QLOG_INFO() << "Self built from Commit 1a2b3c4d with Qt" << QT_VERSION_STR << "running on" << qVersion();
+
+In this last case, make sure you use the Commit's Short Hash, as output by the previous section's commands
 
 ''One day it would be nice to make a Patch File to do this automatically from the CLI :)''
 
