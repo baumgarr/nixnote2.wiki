@@ -1,0 +1,102 @@
+''work in progress''
+
+These instructions are to help users create a working build of NixNote2 from the current ''head'' of the source on GitHub. Although the User Documentation gives details of how to build a development environment, these instructions are aimed at users who simply wish to benefit from the latest updates to the code, without having to wait for a formal build to be released.
+
+Needless to say, by following these instructions you will create an unsupported version of the software, that has not been fully regression tested, and you should therefore treat your data with caution when using the compiled program.
+
+==Install Dependencies==
+These commands are for Ubuntu and derivatives
+```
+# requires at least 400MB free space (perhaps more depending on package sizes)
+
+# I chose qt4 as I have more of that version already installed
+sudo apt-get install -y git-core qt4-default 
+
+# install dependencies
+sudo apt-get install -y libpoppler-qt4-dev libopencv-dev libhunspell-dev libboost-dev libboost-test-dev libboost-program-options-dev libevent-dev 
+
+```
+
+==Obtain latest Source==
+```
+# create and enter the working folder
+mkdir -p ~/bin
+cd ~/bin
+
+git clone https://github.com/baumgarr/Nixnote2 Nixnote2
+cd NixNote2
+
+# display the short hash for the lastest commit
+git log --pretty=format:%h -1
+```
+
+==Modify source==
+This will allow you to run a test copy of NixNote2 separately from the main copy from the repos, with different settings and databases. In each file search and replace the first string with the second
+
+* settings/startupconfig.cpp
+ "/.nixnote/"
+ "/.nixnote-test/"
+
+* nixnote.cpp
+ "NixNote - "
+ "NixNote TEST - "
+
+* NixNote2.pro
+ TARGET = nixnote2
+ TARGET = nixnote2-test
+
+* main.cpp
+ QLOG_INFO() << "Built with Qt" << QT_VERSION_STR << "running on" << qVersion();
+ QLOG_INFO() << "Self built from Commit 1a2b3c4d with Qt" << QT_VERSION_STR << "running on" << qVersion();
+
+In this last case, make sure you use the Commit's Short Hash, as output by the previous section's commands
+
+''One day it would be nice to make a Patch File to do this automatically from the CLI :)''
+
+==Compile==
+```
+qmake
+make
+```
+==Prepare for execution==
+```
+The build process leaves over 200 MB of files that are NOT required for execution
+you could remove these if you like (by deleting all but the files mentioned below). 
+If however you consider that you might ever recompile a later version, you may prefer
+to leave the files there to speed the process up next time.
+
+The following files are required for execution. If you want to leave the compile folder as it is
+then simply create a new executable folder (e.g. ~/bin/nixnote2-test/ )
+and copy the following files and folders into it
+ certs
+ help
+ images
+ java
+ qss
+ (spell)
+ translations
+
+ changelog.txt
+ license.html
+ nixnote2-test
+ shortcuts.txt
+```
+
+==Shortcut==
+
+This creates the shortcut to run the test version of application. Note that the command is wrapped with bash and shell to keep the terminal window open ... if you have gone to all the trouble of compiling this
+then we guess you want to see any error messages that might appear when execution finishes :)
+```
+mkdir -p ~/.local/share/applications
+cat > ~/.local/share/applications/nixnote2.TEST.desktop<<EOF!
+[Desktop Entry]
+Name=NixNote2 TEST
+Comment=NixNote test from GitHub Head
+Exec=bash -c '$HOME/bin/nixnote2-test/nixnote2-test ;$SHELL'
+Icon=$HOME/bin/nixnote2-test/images/windowIcon2.png
+StartupNotify=true
+Terminal=true
+Type=Application
+Categories=Network;
+EOF!
+```
