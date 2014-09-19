@@ -17,7 +17,7 @@ These commands are for Ubuntu and derivatives
  
 # install git and build commands
 # This uses qt4 in the assumtion that there is already more of that version installed
-sudo apt-get install -y git-core qt4-default 
+sudo apt-get install -y git-core qt4-default make
 
 # install build dependency packages
 sudo apt-get install -y libpoppler-qt4-dev libopencv-dev libhunspell-dev libboost-dev libboost-test-dev libboost-program-options-dev libevent-dev 
