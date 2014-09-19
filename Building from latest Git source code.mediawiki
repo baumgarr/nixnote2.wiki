@@ -4,21 +4,30 @@ These instructions are to help users create a working build of NixNote2 from the
 
 Needless to say, by following these instructions you will create an unsupported version of the software, that has not been fully regression tested, and you should therefore treat your data with caution when using the compiled program.
 
-==Install Dependencies==
+==Build Instructions==
 These commands are for Ubuntu and derivatives
-```
-# requires at least 400MB free space (perhaps more depending on package sizes)
 
-# I chose qt4 as I have more of that version already installed
+(''they have been tested on Lubuntu 14.04 and Lubuntu 14.10'')
+```
+
+### Install Dependencies ###
+
+# requires at least 400MB free space (perhaps more depending on package sizes)
+# at least 90 MB on root for build dependency packages
+ 
+# install git and build commands
+# This uses qt4 in the assumtion that there is already more of that version installed
 sudo apt-get install -y git-core qt4-default 
 
-# install dependencies
+# install build dependency packages
 sudo apt-get install -y libpoppler-qt4-dev libopencv-dev libhunspell-dev libboost-dev libboost-test-dev libboost-program-options-dev libevent-dev 
 
-```
+# NB: runtime dependencies have already been installed by previous install of NixNote2 from vincentc PPA
 
-==Obtain latest Source==
-```
+
+
+### Obtain latest Source ###
+
 # create and enter the working folder
 mkdir -p ~/bin
 cd ~/bin
@@ -27,31 +36,29 @@ git clone https://github.com/baumgarr/Nixnote2 Nixnote2
 cd NixNote2
 
 # display the short hash for the lastest commit
-git log --pretty=format:%h -1
+GITHASH=`git log --pretty=format:%h -1`
+
+
+
+### Modify source ###
+
+# This will allow you to run a test copy of NixNote2 separately from the main copy from the repos, 
+# with different settings and databases. In each file search and replace the first string with the second
+
+sed -i -e 's|/.nixnote/|/.nixnote-test/|' \
+./settings/startupconfig.cpp ;
+
+sed -i -e 's|NixNote - |NixNote TEST - |' \
+./nixnote.cpp ;
+
+sed -i -e 's|TARGET = nixnote2|TARGET = nixnote2-test|' \
+./NixNote2.pro ;
+
+sed -i -e 's|"Built with Qt"|"Self built from Commit $GITHASH with Qt"|' \
+./main.cpp ;
+
+# In this last case, make sure it uses the Commit's Short Hash, as output by the previous section's commands
 ```
-
-==Modify source==
-This will allow you to run a test copy of NixNote2 separately from the main copy from the repos, with different settings and databases. In each file search and replace the first string with the second
-
-* settings/startupconfig.cpp
- "/.nixnote/"
- "/.nixnote-test/"
-
-* nixnote.cpp
- "NixNote - "
- "NixNote TEST - "
-
-* NixNote2.pro
- TARGET = nixnote2
- TARGET = nixnote2-test
-
-* main.cpp
- QLOG_INFO() << "Built with Qt" << QT_VERSION_STR << "running on" << qVersion();
- QLOG_INFO() << "Self built from Commit 1a2b3c4d with Qt" << QT_VERSION_STR << "running on" << qVersion();
-
-In this last case, make sure you use the Commit's Short Hash, as output by the previous section's commands
-
-''One day it would be nice to make a Patch File to do this automatically from the CLI :)''
 
 ==Compile==
 ```
