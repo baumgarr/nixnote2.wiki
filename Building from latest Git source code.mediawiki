@@ -33,7 +33,7 @@ mkdir -p ~/bin
 cd ~/bin
 
 git clone https://github.com/baumgarr/Nixnote2 Nixnote2
-cd NixNote2
+cd Nixnote2
 
 # display the short hash for the lastest commit
 GITHASH=`git log --pretty=format:%h -1`
@@ -45,19 +45,19 @@ GITHASH=`git log --pretty=format:%h -1`
 # This will allow you to run a test copy of NixNote2 separately from the main copy from the repos, 
 # with different settings and databases. In each file search and replace the first string with the second
 
-sed -i -e 's|/.nixnote/|/.nixnote-test/|' \
+sed -i -e 's|"/.nixnote/"|"/.nixnote-test/"|' \
 ./settings/startupconfig.cpp ;
 
-sed -i -e 's|NixNote - |NixNote TEST - |' \
+sed -i -e 's|"NixNote - "|"NixNote TEST - "|' \
 ./nixnote.cpp ;
 
 sed -i -e 's|TARGET = nixnote2|TARGET = nixnote2-test|' \
 ./NixNote2.pro ;
 
-sed -i -e 's|"Built with Qt"|"Self built from Commit $GITHASH with Qt"|' \
+# In this last case, we double quote the strings to expand variable containing the Commit's Short Hash
+sed -i -e "s|\"Built with Qt\"|\"Self built from Commit $GITHASH with Qt\"|" \
 ./main.cpp ;
 
-# In this last case, make sure it uses the Commit's Short Hash, as output by the previous section's commands
 ```
 
 ==Compile==
