@@ -13,11 +13,11 @@ These commands are for Ubuntu and derivatives
 ### Install Dependencies ###
 
 # requires at least 400MB free space (perhaps more depending on package sizes)
-# at least 90 MB on root for build dependency packages
- 
+# at least 200 MB on root for build dependency packages (if not previously installed)
+
 # install git and build commands
 # This uses qt4 in the assumtion that there is already more of that version installed
-sudo apt-get install -y git-core qt4-default make
+sudo apt-get install -y git-core qt4-default build-essential 
 
 # install build dependency packages
 sudo apt-get install -y libpoppler-qt4-dev libopencv-dev libhunspell-dev libboost-dev libboost-test-dev libboost-program-options-dev libevent-dev 
