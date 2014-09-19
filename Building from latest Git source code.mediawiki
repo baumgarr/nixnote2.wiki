@@ -67,26 +67,35 @@ make
 ```
 ==Prepare for execution==
 ```
-The build process leaves over 200 MB of files that are NOT required for execution
-you could remove these if you like (by deleting all but the files mentioned below). 
-If however you consider that you might ever recompile a later version, you may prefer
-to leave the files there to speed the process up next time.
+# The build process leaves over 200 MB of files that are NOT required for execution
+# you could remove these if you like (by deleting all but the files mentioned below). 
+# If however you consider that you might ever recompile a later version, you may prefer
+# to leave the files there to speed the process up next time.
+# So simply create a new folder (e.g. ~/bin/nixnote2-test/ ) for execution
 
-The following files are required for execution. If you want to leave the compile folder as it is
-then simply create a new executable folder (e.g. ~/bin/nixnote2-test/ )
-and copy the following files and folders into it
- certs
- help
- images
- java
- qss
- (spell)
- translations
+### Prepare for execution ###
 
- changelog.txt
- license.html
- nixnote2-test
- shortcuts.txt
+# create new folder for executables 
+mkdir -p ~/bin/nixnote2-test/
+
+# copy folders ...
+cp -r \
+ certs \
+ help \
+ images \
+ java \
+ qss \
+ translations \
+~/bin/nixnote2-test/
+
+# ... and files required for execution
+cp \
+ changelog.txt \
+ license.html \
+ nixnote2-test \
+ shortcuts.txt \
+~/bin/nixnote2-test/
+
 ```
 
 ==Shortcut==
