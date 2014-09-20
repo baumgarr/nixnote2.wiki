@@ -12,8 +12,9 @@ These commands are for Ubuntu and derivatives
 
 ### Install Dependencies ###
 
-# requires at least 400MB free space (perhaps more depending on package sizes)
-# at least 200 MB on root for build dependency packages (if not previously installed)
+# disk space requirements - free space that may be consumed by this process 
+# home: up to 450 MB for source, intermediate files, and compiled objects 
+# root: up to 700 MB for build & runtime dependencies (varies according to how many already installed)
 
 # install git and build commands
 # This uses qt4 in the assumtion that there is already more of that version installed
@@ -22,8 +23,9 @@ sudo apt-get install -y git-core qt4-default build-essential
 # install build dependency packages
 sudo apt-get install -y libpoppler-qt4-dev libopencv-dev libhunspell-dev libboost-dev libboost-test-dev libboost-program-options-dev libevent-dev 
 
-# NB: runtime dependencies have already been installed by previous install of NixNote2 from vincentc PPA
-
+# this is a WORK IN PROGRESS list of runtime dependencies
+sudo apt-get install -y libqt4-sql-sqlite tidy     # what about ... libpoppler-qt4-4 mimetex
+# NB: if you have previously installed NixNote2 from vincentc PPA, runtime dependencies may already be installed 
 
 
 ### Obtain latest Source ###
@@ -64,6 +66,7 @@ sed -i -e "s|\"Built with Qt\"|\"Self built from Commit $GITHASH with Qt\"|" \
 ```
 qmake
 make
+# first time you compile from scratch this _could_ take up to an hour 
 ```
 ==Prepare for execution==
 ```
