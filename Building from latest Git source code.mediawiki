@@ -1,6 +1,9 @@
 ''work in progress''
 
-These instructions are to help users create a working build of NixNote2 from the current ''head'' of the source on GitHub. Although the User Documentation gives details of how to build a development environment, these instructions are aimed at users who simply wish to benefit from the latest updates to the code, without having to wait for a formal build to be released.
+These instructions are to help users create a working build of NixNote2 from the current ''head'' of the source on GitHub. They were originally based on the instructions in the User Documentation:
+https://github.com/baumgarr/Nixnote2/blob/master/help/UserDocumentation.pdf
+
+Although that User Documentation gives details of how to build a development environment, the instructions on this page are aimed at users who simply wish to benefit from the latest updates to the code, without having to wait for a formal build to be released.
 
 Needless to say, by following these instructions you will create an unsupported version of the software, that has not been fully regression tested, and you should therefore treat your data with caution when using the compiled program.
 
@@ -21,7 +24,7 @@ These commands are for Ubuntu and derivatives
 sudo apt-get install -y git-core qt4-default build-essential 
 
 # install build dependency packages
-sudo apt-get install -y libpoppler-qt4-dev libopencv-dev libhunspell-dev libboost-dev libboost-test-dev libboost-program-options-dev libevent-dev 
+sudo apt-get install -y libpoppler-qt4-dev libopencv-dev libhunspell-dev libboost-dev libboost-test-dev libboost-program-options-dev libevent-dev      # perhaps ... ?   libqtwebkit-dev
 
 # this is a WORK IN PROGRESS list of runtime dependencies
 sudo apt-get install -y libqt4-sql-sqlite tidy     # what about ... libpoppler-qt4-4 mimetex
