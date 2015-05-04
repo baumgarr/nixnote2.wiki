@@ -26,8 +26,8 @@ sudo apt-get install -y git-core qt4-default build-essential
 # install build dependency packages
 sudo apt-get install -y libpoppler-qt4-dev libopencv-dev libhunspell-dev libboost-dev libboost-test-dev libboost-program-options-dev libevent-dev      # perhaps ... ?   libqtwebkit-dev
 
-# this is a WORK IN PROGRESS list of runtime dependencies
-sudo apt-get install -y libqt4-sql-sqlite tidy     # what about ... libpoppler-qt4-4 mimetex
+# install runtime dependencies - NB this is a WORK IN PROGRESS list 
+sudo apt-get install -y libpoppler-qt4-4 libopencv-core2.4 libopencv-highgui2.4 libopencv-imgproc2.4 libqt4-sql-sqlite tidy    # what about ... mimetex libhunspell 
 # NB: if you have previously installed NixNote2 from vincentc PPA, runtime dependencies may already be installed 
 
 
