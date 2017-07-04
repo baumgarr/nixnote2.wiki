@@ -26,7 +26,11 @@ Some builds of the Windows executable require a DDL - see https://github.com/bau
 
 ## Other
 
-## Still doesn't work
+### Other Known Issues / FAQs
+
+You'll find some other Known Issues and FAQs in the inline documentation for NixNote2. Either use the app menu **Help / User's Guide** or [open it directly from github](https://github.com/baumgarr/nixnote2/blob/master/help/UserDocumentation.pdf) then look towards the end under sections 'Known Issues' and 'Frequently Asked Questions'.
+
+## I'm still having problems
 
 If you have checked the suggestions above, just before creating a new issue, **Search** to see if someone has raised the same issue already - searching yourself is much quicker than waiting for someone to respond...
 
