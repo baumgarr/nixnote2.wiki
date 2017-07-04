@@ -4,6 +4,23 @@ If you are having an issue using NixNote2, please check here first, to see if it
 
 ## Installation
 
+### How do I install ninote2 on ...
+
+You'll find instructions for installing from application repositories for common operating systems, including:
+
+* Debian 
+* Ubuntu 
+* ?ubuntu 
+* Arch 
+* Gentoo 
+* Fedora
+* RedHat
+* CentOS 
+
+and all their derivatives in the [ReadMe](https://github.com/baumgarr/nixnote2/blob/master/README.md) at the bottom of this GitHub project's home page.
+
+You'll also find builds for many **Linux** flavours and **Windows** in the [sourceforge builds page](https://sourceforge.net/projects/nevernote/files/), but these will not install or update automatically.
+
 ## Startup
 
 ## Sync
