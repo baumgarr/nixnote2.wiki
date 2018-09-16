@@ -4,7 +4,7 @@ If you are having an issue using NixNote2, please check here first, to see if it
 
 ## Installation
 
-### How do I install ninote2 on ...
+### How do I install nixnote2 on ...
 
 You'll find instructions for installing from application repositories for common operating systems, including:
 
