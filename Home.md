@@ -1,4 +1,21 @@
-# Frequently Asked Questions (FAQ)
+# Version 2.1 & updates
+Unfortunately the original maintainer @baumgarr seems to be currently busy with another stuff and can't be contacted.
+
+I did some bug fixing in [my fork](https://github.com/robert7/nixnote2) and also added some new functions and new AppImage packaging suited for various linux distributions. I also introduced few new bugs :) .. but **all basic functions already seem to be quite stable** (like sync with Evernote, adding/editing notes/search ... all what you would need for daily use).
+
+For anyone interested the in new version of "Nixnote 2.1":
+* [How to install](https://github.com/robert7/nixnote2/wiki/HowTo---Run-AppImage) &  [binary downloads](https://github.com/robert7/nixnote2/releases)
+  * As alternative to AppImage version Ubuntu users can install from PPA using `sudo add-apt-repository ppa:robert7/nixnote21 -y -u && sudo apt install nixnote21 -y`
+* [New features in v2.1](https://github.com/robert7/nixnote2/wiki/New-features-in-v2.1)
+* [Getting started/intro](https://github.com/robert7/nixnote2/wiki/Getting-started)
+* [Release notes](https://github.com/robert7/nixnote2/wiki/Release-notes-v2.1)
+
+If you find some problem, you may fill ["new issue"](https://github.com/robert7/nixnote2/wiki/HowTo---create-issue) .. but pls do it in [my fork](https://github.com/robert7/nixnote2). I will try also respond to issues/comments created here in upstream, but as I don't have any access rights, I can't tag the issues nor close them so its becoming a bit cluttered.
+
+
+
+# Version 2.0
+## Frequently Asked Questions (FAQ)
 
 If you are having an issue using NixNote2, please check here first, to see if it is commonly encountered, a known bug, or something for which we already have a workaround.
 
