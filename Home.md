@@ -5,7 +5,7 @@ I did some bug fixing in [my fork](https://github.com/robert7/nixnote2) and also
 
 For anyone interested the in new version of "Nixnote 2.1":
 * [How to install](https://github.com/robert7/nixnote2/wiki/HowTo---Run-AppImage) &  [binary downloads](https://github.com/robert7/nixnote2/releases)
-  * As alternative to AppImage version Ubuntu users can install from PPA using `sudo add-apt-repository ppa:robert7/nixnote21 -y -u && sudo apt install nixnote21 -y`
+  * For Ubuntu users its recommended to install native package from [NixNote PPA](https://github.com/robert7/nixnote2/wiki/NixNote-PPA) (although the AppImage version will also work)
 * [New features in v2.1](https://github.com/robert7/nixnote2/wiki/New-features-in-v2.1)
 * [Getting started/intro](https://github.com/robert7/nixnote2/wiki/Getting-started)
 * [Release notes](https://github.com/robert7/nixnote2/wiki/Release-notes-v2.1)
