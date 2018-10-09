@@ -4,8 +4,7 @@ Unfortunately the original maintainer @baumgarr seems to be currently busy with 
 I did some bug fixing in [my fork](https://github.com/robert7/nixnote2) and also added some new functions and new AppImage packaging suited for various linux distributions. I also introduced few new bugs :) .. but **all basic functions already seem to be quite stable** (like sync with Evernote, adding/editing notes/search ... all what you would need for daily use).
 
 For anyone interested the in new version of "Nixnote 2.1":
-* [How to install](https://github.com/robert7/nixnote2/wiki/HowTo---Run-AppImage) &  [binary downloads](https://github.com/robert7/nixnote2/releases)
-  * For Ubuntu users its recommended to install native package from [NixNote PPA](https://github.com/robert7/nixnote2/wiki/NixNote-PPA) (although the AppImage version will also work)
+* [Packages/binaries](https://github.com/robert7/nixnote2#packages)
 * [New features in v2.1](https://github.com/robert7/nixnote2/wiki/New-features-in-v2.1)
 * [Getting started/intro](https://github.com/robert7/nixnote2/wiki/Getting-started)
 * [Release notes](https://github.com/robert7/nixnote2/wiki/Release-notes-v2.1)
